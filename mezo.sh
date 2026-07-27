@@ -1,7 +1,7 @@
-#MODEL=${MODEL:-facebook/opt-1.3b}
+MODEL=${MODEL:-facebook/opt-1.3b}
 #MODEL=${MODEL:-facebook/opt-6.7b}
 #MODEL=${MODEL:-meta-llama/Meta-Llama-3.1-8B}
-MODEL=${MODEL:-Qwen/Qwen3-4B}
+#MODEL=${MODEL:-Qwen/Qwen3-4B}
 #MODEL=${MODEL:-roberta-large}
 #MODEL=${MODEL:-facebook/opt-13b}
 #MODEL=${MODEL:-facebook/opt-30b}
