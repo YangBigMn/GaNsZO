@@ -1,7 +1,4 @@
 import numpy as np
-# H20 (Hopper) 上 CUDA 初始化会修改 CPU MXCSR 寄存器，将 FP 异常屏蔽位清除，
-# 导致本应静默返回 NaN 的浮点运算（如 0.0/0.0）直接触发 SIGFPE 崩溃。
-# 此处提前强制恢复 numpy 的 FP 异常屏蔽，兜底保护。
 np.seterr(divide='warn', invalid='warn', over='warn', under='ignore')
 
 import logging
@@ -168,10 +165,6 @@ class Framework:
             pass
             #self.attach_last_hidden_state_hook()
     def attach_last_hidden_state_hook(self):
-        """
-        给模型最后一层 block 注册 forward hook,
-        在 model(**inputs) 运行后，可以从 model._last_hidden_state 读取。
-        """
         self.model._last_hidden_state = None  # 缓存区
 
         def hook_fn(module, input, output):
@@ -282,10 +275,7 @@ class Framework:
 
         if generation:
             args = self.args
-            # 显式构造 attention_mask，并传入 pad_token_id。
-            # Llama3.1 的 model.config.pad_token_id == eos_token_id (198)，
-            # generate() 无法从 pad==eos 推断 attention_mask，
-            # 在 H20（MXCSR FP 异常未屏蔽）上会触发 SIGFPE。
+            
             attention_mask = torch.ones_like(input_ids)
             pad_token_id = self.tokenizer.pad_token_id if self.tokenizer.pad_token_id is not None \
                 else self.tokenizer.eos_token_id
