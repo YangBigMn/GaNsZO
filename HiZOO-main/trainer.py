@@ -559,7 +559,7 @@ class OurTrainer(Trainer):
         if type == 'Gaussian':
             return torch.normal(mean=0,std=1,size=size,device=device,dtype=dtype)
         elif type == 'Rademacher':
-            return torch.randint(0,2,size=size,device=device,dtype=dtype) - 1
+            return torch.randint(0,2,size=size,device=device,dtype=dtype) * 2 - 1
         elif type == 'Third':
             return binary_sample(size=size,dtype=dtype,device=device)
         else:
